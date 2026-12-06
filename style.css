@@ -1,0 +1,57 @@
+:root {
+  --bg: #f7f5f0; --card: #fff; --fg: #23272a; --muted: #6b7075; --border: #e4e0d8;
+  --accent: #5b7f6b; --accent-soft: #e6efe9; --warn: #b3412e; --warn-soft: #fbe9e5; --due: #b7791f;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #16181a; --card: #1f2225; --fg: #e8e6e1; --muted: #9aa0a6; --border: #2f3337;
+    --accent: #8fb9a0; --accent-soft: #24332b; --warn: #f08a76; --warn-soft: #3a2420; --due: #e0b25a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom); }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 0; }
+#status { font-size: 14px; color: var(--muted); }
+#status b { color: var(--fg); font-size: 20px; display: block; }
+nav { display: flex; gap: 4px; margin-top: 10px; }
+nav button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 0;
+  font-size: 15px; color: var(--muted); border-radius: 0; }
+nav button.on { color: var(--fg); border-color: var(--accent); font-weight: 600; }
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+.tab { display: none; } .tab.on { display: block; }
+button, select, input { font: inherit; color: inherit; }
+button, .filebtn { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (prefers-color-scheme: dark) { button.primary { color: #111; } }
+input, select { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; width: 100%; }
+label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+label input { margin-top: 4px; color: var(--fg); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; } .row > * { flex: 1; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; } .toolbar select { flex: 1; } .toolbar button { flex: 0 0 auto; }
+#addForm { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 16px; display: grid; gap: 8px; }
+#addForm[hidden] { display: none; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+h2.overdue { color: var(--warn); } h2.week { color: var(--due); }
+h3 { margin: 24px 0 8px; font-size: 16px; }
+.task { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+.task input[type=checkbox] { width: 22px; height: 22px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--accent); }
+.task .body { flex: 1; min-width: 0; }
+.task .title { font-weight: 500; }
+.task.done .title { text-decoration: line-through; color: var(--muted); }
+.task .meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.task .note { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; border: 0; }
+button.chip { cursor: pointer; }
+.x { background: none; border: 0; color: var(--muted); padding: 0 4px; font-size: 18px; line-height: 1; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.card.pin { border-color: var(--warn); }
+.card h4 { margin: 0 0 6px; font-size: 17px; display: flex; justify-content: space-between; gap: 8px; }
+.card ul { margin: 6px 0; padding-left: 20px; } .card li { margin: 4px 0; }
+.call { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 10px; font-size: 14px; margin-top: 8px; }
+.src { font-size: 13px; color: var(--muted); margin-top: 8px; } .src a { color: var(--accent); }
+.fine { font-size: 13px; color: var(--muted); }
+#search { margin-bottom: 12px; }
+.empty { color: var(--muted); text-align: center; padding: 24px; }
+details summary { cursor: pointer; color: var(--muted); font-size: 14px; margin: 16px 0 8px; }

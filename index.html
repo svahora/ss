@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5b7f6b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Baby Ready">
+<title>Baby Ready</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="status"></div>
+  <nav>
+    <button data-tab="todo" class="on">To do</button>
+    <button data-tab="know">Know</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <section id="todo" class="tab on">
+    <div class="toolbar">
+      <select id="whoFilter" aria-label="Filter by person"></select>
+      <button id="addBtn" class="primary">+ Add</button>
+    </div>
+    <form id="addForm" hidden>
+      <input id="addTitle" placeholder="What needs doing?" required>
+      <div class="row">
+        <input id="addDate" type="date" required>
+        <select id="addWho"></select>
+      </div>
+      <div class="row">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="addCancel">Cancel</button>
+      </div>
+    </form>
+    <div id="taskList"></div>
+  </section>
+
+  <section id="know" class="tab">
+    <input id="search" type="search" placeholder="Search (fever, sleep, labor...)">
+    <div id="cardList"></div>
+    <p class="fine">General guidance from the sources linked on each card. It does not replace your OB or pediatrician. When their advice differs, follow theirs.</p>
+  </section>
+
+  <section id="settings" class="tab">
+    <label>Due date <input id="dueDate" type="date"></label>
+    <label>Baby's birth date (fill in once born) <input id="birthDate" type="date"></label>
+    <div class="row">
+      <label>Name 1 <input id="nameA" placeholder="Dad"></label>
+      <label>Name 2 <input id="nameB" placeholder="Mom"></label>
+    </div>
+
+    <h3>Sync between your phones</h3>
+    <p class="fine">Progress is saved on each device only. To sync, send a link from one phone and open it on the other. Both sides merge, so the newest change to each item wins.</p>
+    <div class="row">
+      <button id="shareBtn" class="primary">Copy sync link</button>
+      <button id="exportBtn">Download backup</button>
+      <label class="filebtn">Restore backup<input id="importFile" type="file" accept="application/json" hidden></label>
+    </div>
+    <p id="syncMsg" class="fine"></p>
+
+    <h3>Hidden items</h3>
+    <div id="hiddenList" class="fine"></div>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
