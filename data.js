@@ -22,7 +22,12 @@ window.TASKS = [
   { id: "clothes", week: 35, who: "b", cat: "Gear", title: "Wash 6 to 8 sleepers, swaddles, burp cloths", note: "Zip-ups beat snaps at night." },
   { id: "feeding", week: 35, who: "b", cat: "Gear", title: "Feeding supplies",
     note: "Breastfeeding: nursing pads, nipple cream, a couple of bottles as backup. Formula: bottles, formula, a bottle brush." },
-  { id: "leave", week: 35, who: "both", cat: "Admin", title: "Submit parental leave paperwork (both of you)", note: "" },
+  { id: "leave", week: 34, who: "both", cat: "Admin", title: "Tell both employers your leave dates (CA asks for 30 days' notice)",
+    note: "California job-protected leave: she gets up to 4 months of Pregnancy Disability Leave, then each of you can get up to 12 weeks of CFRA bonding leave (needs 1+ year at a company with 5+ employees). See the California leave card." },
+  { id: "casdi", week: 34, who: "both", cat: "Admin", title: "Check paystubs for \"CASDI\" and estimate your pay with the EDD calculator",
+    note: "CASDI on a paystub means you pay into California's disability and Paid Family Leave programs. If an out-of-state employer doesn't withhold it, ask HR what applies instead." },
+  { id: "sdiclaim", week: 36, who: "b", cat: "Admin", title: "Her: file the State Disability Insurance claim when she stops work",
+    note: "Pays up to 4 weeks before the due date. File on SDI Online, then her OB completes Part B using the receipt number. The first 7 days are unpaid. File within 49 days of stopping work." },
   { id: "insurance", week: 35, who: "a", cat: "Admin", title: "Find out the deadline to add the baby to insurance",
     note: "Often 30 days after birth. Add a reminder for it." },
   { id: "gbs", week: 36, who: "b", cat: "Health", title: "Group B strep test (OB does this around 36 to 37 weeks)",
@@ -38,7 +43,7 @@ window.TASKS = [
   { id: "nameshortlist", week: 35, who: "both", cat: "Us", title: "Baby names: each write a list, then agree on a shortlist",
     note: "Have both a boy and a girl list if you don't know the sex. Say each one out loud with your last name." },
   { id: "namefinal", week: 38, who: "both", cat: "Us", title: "Baby names: narrow to 1 or 2 finalists and check the spelling",
-    note: "The hospital needs the name for the birth certificate forms, usually before you go home. Some couples wait to meet the baby before choosing between the finalists." },
+    note: "The hospital fills in the birth certificate before you go home. In California you can leave the name blank and add it later with a Supplemental Name Report, but it's simpler to have it ready. Some couples wait to meet the baby before choosing between finalists." },
   { id: "birthprefs", week: 37, who: "both", cat: "Hospital", title: "Write one page of birth preferences and talk it through",
     note: "Pain relief, who is in the room, skin-to-skin, feeding plan. Keep it flexible." },
   { id: "helpplan", week: 37, who: "both", cat: "Home", title: "Agree on a visitor plan and who helps in the first 2 weeks", note: "" },
@@ -58,7 +63,11 @@ window.TASKS = [
     note: "Baby blues should be fading by 2 weeks. See the Mood card." },
   { id: "obcheckin", day: 21, who: "b", cat: "Health", title: "Her postpartum check-in with the OB (within 3 weeks)",
     note: "ACOG recommends contact within 3 weeks and a full visit by 12 weeks." },
+  { id: "pflhim", day: 7, who: "a", cat: "Admin", title: "Him: plan and file Paid Family Leave for bonding (8 weeks)",
+    note: "Can be used any time in the baby's first year, all at once or in pieces. File on SDI Online when the leave starts." },
   { id: "addinsurance", day: 30, who: "a", cat: "Admin", title: "Baby added to insurance (common 30-day deadline)", note: "" },
+  { id: "pflher", day: 42, who: "b", cat: "Admin", title: "Her: file the Paid Family Leave bonding claim when disability ends",
+    note: "Disability usually covers 6 weeks after a vaginal birth or 8 after a C-section. EDD mails the PFL form with the last disability payment. PFL then gives up to 8 more weeks." },
   { id: "fullpostpartum", day: 42, who: "b", cat: "Health", title: "Her full postpartum visit (by 12 weeks)", note: "" },
   { id: "twomonth", day: 60, who: "both", cat: "Baby", title: "2-month pediatrician visit and vaccines", note: "" },
 ];
@@ -145,13 +154,14 @@ window.CARDS = [
 
   { id: "carseatcard", title: "Car seat basics", from: 33, tag: "Gear",
     bullets: [
-      "Rear-facing, in the back seat.",
+      "Rear-facing, in the back seat. California law requires rear-facing until age 2 (unless the child is 40 lbs or 40 inches tall).",
+      "Free seat checks in California: call your local CHP office and ask for a child passenger safety technician.",
       "Harness snug: you should not be able to pinch extra strap at the shoulder.",
       "Chest clip at armpit level.",
       "No puffy coats or blankets under the straps. Put a blanket over the buckled baby instead.",
       "Do not add inserts or covers that did not come with the seat.",
     ],
-    sources: [["NHTSA car seats", "https://www.nhtsa.gov/equipment/car-seats-and-booster-seats"], ["Find a technician", "https://cert.safekids.org/"]] },
+    sources: [["NHTSA car seats", "https://www.nhtsa.gov/equipment/car-seats-and-booster-seats"], ["CHP: California law", "https://www.chp.ca.gov/programs-services/programs/child-safety-seats/"], ["Find a technician", "https://cert.safekids.org/"]] },
 
   { id: "jaundice", title: "Jaundice (yellow skin)", from: 37, tag: "Baby",
     bullets: [
@@ -199,6 +209,15 @@ window.CARDS = [
     callNow: "Any thoughts of harming herself or the baby: call or text 988, or 911.",
     sources: [["National Maternal Mental Health Hotline", "https://mchb.hrsa.gov/national-maternal-mental-health-hotline"], ["Postpartum Support International", "https://postpartum.net"]] },
 
+  { id: "caleave", title: "California leave and pay", from: 33, tag: "California",
+    bullets: [
+      "Pay (from the state, through EDD): she can get Disability Insurance from up to 4 weeks before the due date through 6 weeks after birth (8 after a C-section). Then each of you can get up to 8 weeks of Paid Family Leave for bonding. It pays part of your salary, not all of it.",
+      "Job protection (separate from pay): she gets up to 4 months of Pregnancy Disability Leave. Each of you can get up to 12 weeks of CFRA bonding leave if you've worked at least a year (1,250+ hours) for an employer with 5+ employees.",
+      "Bonding leave must be used within the baby's first year. It can be split up.",
+      "Give each employer 30 days' notice if you can.",
+      "Who qualifies for state pay depends on paying into CA SDI (\"CASDI\" on your paystub). Use the EDD calculator to estimate your weekly amount.",
+    ],
+    sources: [["EDD: pregnancy leave", "https://edd.ca.gov/en/disability/pregnancy-leave/"], ["CA Civil Rights Dept: leave guide", "https://calcivilrights.ca.gov/employment/pdl-bonding-guide/"], ["EDD calculator", "https://edd.ca.gov/en/disability/PFL_Calculator/"]] },
   { id: "partner", title: "The partner's job", from: 33, tag: "Us",
     bullets: [
       "Protect her sleep. Take a shift: diaper changes, burping, settling, bringing the baby to her.",

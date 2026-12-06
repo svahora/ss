@@ -1,5 +1,5 @@
 // Offline support: serve from cache, refresh cache in the background.
-const CACHE = "babyready-v2";
+const CACHE = "babyready-v3";
 const FILES = ["./", "index.html", "style.css", "app.js", "data.js", "manifest.json", "icon.svg"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
